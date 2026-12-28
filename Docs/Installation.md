@@ -31,7 +31,7 @@ dialog on the main menu once.
 2. Start the game through Pulsar.
 3. Open the **Plugins** menu from the Main Menu.
 4. Add the **Multigrid Projector** plugin (it is listed from the
-   [PluginHub](https://github.com/StarCpt/PluginHub)).
+   [PluginHub](https://github.com/CometWorks/se1-pulsar-hub)).
 5. Click **Save**, then **Restart**.
 
 After enabling the plugin it is active for all single player worlds you load, and for multiplayer.
