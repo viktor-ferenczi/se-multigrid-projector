@@ -27,17 +27,19 @@ public static class Hashing
         }
     }
 
+    // Hashes the game's own code, without the transpilers of other plugins. Those can be applied
+    // before this plugin loads, depending on the load order, and are not a change in the game.
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static int HashBody(this MethodInfo methodInfo)
     {
-        var code = PatchProcessor.GetCurrentInstructions(methodInfo);
+        var code = PatchProcessor.GetOriginalInstructions(methodInfo);
         return code.HashInstructions().CombineHashCodes();
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static int HashBody(this ConstructorInfo constructorInfo)
     {
-        var code = PatchProcessor.GetCurrentInstructions(constructorInfo);
+        var code = PatchProcessor.GetOriginalInstructions(constructorInfo);
         return code.HashInstructions().CombineHashCodes();
     }
 

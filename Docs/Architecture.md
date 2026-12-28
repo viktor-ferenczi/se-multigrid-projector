@@ -99,7 +99,8 @@ Patches that rewrite IL are guarded by **`EnsureOriginal`**: at load the plugin 
 game methods it patches and refuses to load if any changed, turning a future game update into a clean
 "please update the plugin" message instead of a crash (see [../Docs/Troubleshooting.md](Troubleshooting.md)).
 The hash is the same on .NET Framework, Mono (Wine/Proton) and .NET, so the check runs on every
-runtime. It can be disabled with `SE_PLUGIN_DISABLE_METHOD_VERIFICATION`.
+runtime. Only the game's own code is hashed, so transpilers other plugins applied earlier don't
+trigger it. It can be disabled with `SE_PLUGIN_DISABLE_METHOD_VERIFICATION`.
 
 ## The update cycle
 
