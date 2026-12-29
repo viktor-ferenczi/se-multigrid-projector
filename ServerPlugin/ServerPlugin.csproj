@@ -353,7 +353,7 @@
        Both launchers share that folder, so the net4x and the net5+ builds of this
        plugin would overwrite each other there; on Windows the net5+ build wins.
        Magnetar scans Local recursively for assemblies and identifies each plugin by
-       its DLL file name, so the plugin is deployed flat, with the MagnetarHub
+       its DLL file name, so the plugin is deployed flat, with the Magnetar Hub
        registration XML next to it as <AssemblyName>.dll.xml. -->
   <Target Name="DeployPlugin" AfterTargets="Build"
           Condition="'$(RunPostBuildEvent)' != 'Never' And '$(TargetFramework)' != '' And ('$(TargetFrameworks)' == '' Or !$(TargetFramework.StartsWith('net4')))">
