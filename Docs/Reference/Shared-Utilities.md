@@ -366,7 +366,7 @@ The `Krafs.Publicizer` NuGet package emits `[IgnoresAccessChecksTo]` assembly at
     "Validation.EnsureInfo — null guard for AccessTools reflection results"
   ],
   "depends_on": [
-    "HarmonyLib (Harmony 2.x) — CodeInstruction, PatchProcessor, AccessTools, HarmonyPatch",
+    "HarmonyLib (Lib.Harmony 3.0.0-rc.11) — CodeInstruction, PatchProcessor, AccessTools, HarmonyPatch",
     "Sandbox.ModAPI — MyAPIGateway, IMyTerminalBlock",
     "Sandbox.Game — MyCubeGrid, MyMechanicalConnectionBlockBase, MyEntities, MySession, MyVisualScriptLogicProvider",
     "VRageMath — Vector3I, Base6Directions",
