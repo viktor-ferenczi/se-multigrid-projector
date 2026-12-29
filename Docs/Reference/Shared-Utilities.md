@@ -161,8 +161,8 @@ Extension methods for producing stable, order-sensitive hashes of strings and IL
 | Member | Kind | Description |
 |---|---|---|
 | `Hash(this string value)` | extension method | FNV-1a 32-bit hash of a string; returns `int`. |
-| `HashBody(this MethodInfo methodInfo)` | extension method | Hash the current (post-patch) IL body of a method via `PatchProcessor.GetCurrentInstructions`. |
-| `HashBody(this ConstructorInfo constructorInfo)` | extension method | Hash the current IL body of a constructor. |
+| `HashBody(this MethodInfo methodInfo)` | extension method | Hash the original (pre-patch) IL body of a method via `PatchProcessor.GetOriginalInstructions`, so other plugins' transpilers don't affect it. |
+| `HashBody(this ConstructorInfo constructorInfo)` | extension method | Hash the original IL body of a constructor. |
 | `HashInstructions(this IEnumerable<CodeInstruction>)` | extension method | Yield one `int` per meaningful IL token; consumed by `CombineHashCodes`. |
 | `CombineHashCodes(this IEnumerable<int>)` | extension method | Combine a sequence of hashes into one `int` using the djb2-variant two-accumulator algorithm. |
 
