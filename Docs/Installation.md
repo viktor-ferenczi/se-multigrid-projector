@@ -31,7 +31,7 @@ dialog on the main menu once.
 2. Start the game through Pulsar.
 3. Open the **Plugins** menu from the Main Menu.
 4. Add the **Multigrid Projector** plugin (it is listed from the
-   [PluginHub](https://github.com/CometWorks/se1-pulsar-hub)).
+   [Pulsar Hub](https://github.com/CometWorks/se1-pulsar-hub)).
 5. Click **Save**, then **Restart**.
 
 After enabling the plugin it is active for all single player worlds you load, and for multiplayer.
@@ -58,7 +58,7 @@ Engineers Dedicated Server. There are two ways to install it.
 
 [Quasar](https://github.com/viktor-ferenczi/Quasar) is the control plane (web UI) that manages
 Magnetar servers. It lists the Magnetar-compatible plugins from the
-[MagnetarHub](https://github.com/viktor-ferenczi/MagnetarHub) and lets you enable and configure them
+[Magnetar Hub](https://github.com/viktor-ferenczi/MagnetarHub) and lets you enable and configure them
 remotely.
 
 1. Open your Quasar web UI and select the server.
@@ -75,7 +75,7 @@ stores profiles as XML files under its configuration directory:
 - Windows: `%AppData%\Magnetar\Profiles\`
 - Linux: `~/.config/Magnetar/Profiles/`
 
-`Current.xml` is the active profile. Add the Multigrid Projector plugin entry (by its MagnetarHub
+`Current.xml` is the active profile. Add the Multigrid Projector plugin entry (by its Magnetar Hub
 plugin id) to the enabled plugins in `Current.xml`, then start Magnetar in place of
 `SpaceEngineersDedicated.exe`. Magnetar downloads/compiles the plugin and loads it on startup.
 
