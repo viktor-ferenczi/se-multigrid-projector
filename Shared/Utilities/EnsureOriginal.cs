@@ -73,6 +73,19 @@ namespace MultigridProjector.Utilities
                 var actualDigest = methodInfo.HashBody().ToString("x8");
                 if (!ensureOriginal.allowedHexDigests.Contains(actualDigest))
                     return $"Body of patched method {declaringType.Name}.{methodName} has changed: actual {actualDigest}, expected {ensureOriginal.AllowedHexDigestsAsText}\"";
+
+                var others = Harmony
+                    .GetPatchInfo(methodInfo)
+                    ?.Transpilers.Where(t =>
+                        t.PatchMethod.DeclaringType?.Assembly != patchType.Assembly
+                    )
+                    .Select(t => t.owner)
+                    .Distinct()
+                    .ToList();
+                if (others?.Count > 0)
+                    PluginLog.Info(
+                        $"{methodInfo.DeclaringType?.Name}.{methodInfo.Name} is also transpiled by {string.Join(", ", others)}"
+                    );
             }
             catch (TargetInvocationException e)
             {
