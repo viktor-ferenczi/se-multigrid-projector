@@ -1,0 +1,4 @@
+<PluginData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="GitHubPlugin">
+  <Id>mgp-test-wide-branch</Id>
+  <FriendlyName>Wide Branch Probe</FriendlyName>
+</PluginData>

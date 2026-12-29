@@ -185,16 +185,18 @@ def write_client_configs(client: Client, mgp: bool = True, plugins=()) -> None:
     (legacy / "Profiles" / "Current.xml").write_text(
         profile_xml(dev_folders), encoding="utf-8"
     )
-    sources = legacy / "Sources" / "sources.xml"
+    sources = legacy / "sources.xml"
+    if not sources.is_file():
+        sources = legacy / "Sources" / "sources.xml"
     register_source(sources, "remote", REMOTE_REPO, "Remote.xml")
     register_source(
         sources, "direct-transport", DIRECT_TRANSPORT_REPO, "DirectTransportClient.xml"
     )
+    for _, name, folder, xml in plugins:
+        register_source(sources, name, folder, xml)
     register_source(
         sources, "se-multigrid-projector", REPO, "MultigridProjectorClient.xml"
     )
-    for _, name, folder, xml in plugins:
-        register_source(sources, name, folder, xml)
 
     appdata = client.appdata
     appdata.mkdir(parents=True, exist_ok=True)
@@ -305,7 +307,13 @@ def launch(client: Client, extra_args=(), mgp: bool = True, plugins=()) -> None:
     client.log.unlink(missing_ok=True)
     env = {} if RENDER else {"PULSAR_NO_RENDER": "true"}
     start_process(
-        [str(client.launcher), *client.args(), *extra_args],
+        [
+            str(PARALLEL / "no-steam-home.sh"),
+            "--",
+            str(client.launcher),
+            *client.args(),
+            *extra_args,
+        ],
         CLIENT_GIB,
         client.pulsar,
         client.launch_log,
