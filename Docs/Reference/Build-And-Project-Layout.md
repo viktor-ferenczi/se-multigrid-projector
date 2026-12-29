@@ -110,7 +110,7 @@ side of this is the [`IgnoresAccessChecksToAttribute`](./Shared-Utilities.md) de
 > `protected`, `private`, and `internal` members are exposed by both publicizers and can be called
 > directly.
 
-Other key package references: **Lib.Harmony 2.4.2** (patching) and **Mono.Cecil 0.11.6** (IL
+Other key package references: **Lib.Harmony 3.0.0-rc.11** (patching) and **Mono.Cecil 0.11.6** (IL
 inspection for the [`EnsureOriginal`](./Shared-Utilities.md) / [transpiler](./Shared-Utilities.md)
 machinery).
 
