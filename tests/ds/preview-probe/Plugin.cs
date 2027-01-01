@@ -9,7 +9,7 @@ using VRage.Utils;
 namespace PreviewProbe
 {
     // Test only, for toolcore.py: logs every 2 seconds, per projector, how many preview blocks
-    // have which Dithering and how many have their detector physics on.
+    // have which Dithering, how many have detector physics and how many have it on.
     // ReSharper disable once UnusedType.Global
     public class Plugin : IPlugin
     {
@@ -34,14 +34,19 @@ namespace PreviewProbe
 
             var counts = new SortedDictionary<float, int>();
             var detectors = 0;
+            var enabled = 0;
             foreach (var grid in projector.Clipboard.PreviewGrids)
             foreach (var block in grid.CubeBlocks)
             {
                 counts[block.Dithering] = counts.TryGetValue(block.Dithering, out var n)
                     ? n + 1
                     : 1;
-                if (block.FatBlock?.UseObjectsComponent?.DetectorPhysics?.Enabled == true)
-                    detectors++;
+                var physics = block.FatBlock?.UseObjectsComponent?.DetectorPhysics;
+                if (physics == null)
+                    continue;
+                detectors++;
+                if (physics.Enabled)
+                    enabled++;
             }
 
             var text = string.Join(
@@ -49,7 +54,7 @@ namespace PreviewProbe
                 counts.Select(p => p.Key.ToString(CultureInfo.InvariantCulture) + "=" + p.Value)
             );
             MyLog.Default.WriteLineAndConsole(
-                $"PreviewProbe: projector {projector.EntityId} detectors={detectors} {text}"
+                $"PreviewProbe: projector {projector.EntityId} detectors={detectors} enabled={enabled} {text}"
             );
         }
 
