@@ -83,7 +83,8 @@ the survival bench's projection on the server, and
 `PreviewBlockVisuals` option off (GitHub issue #184). ToolCore builds only the
 preview blocks whose `Dithering` is about -0.25. The `ds/preview-probe` server
 plugin logs the `Dithering` of the preview blocks and whether their detector
-physics is off. The tests need the Workshop copies of ToolCore (3040438530) and
+physics is off. Server and client run without Steam, so the `ds/local-mods`
+plugin loads the world's mods from their `Mods` folders. The tests need the Workshop copies of ToolCore (3040438530) and
 Omni Arc (3412657089) and skip without them. `ds/toolcore.py` has the welder.
 
 The client/server compatibility tests (SE-1273) are in `ds/` too, with their

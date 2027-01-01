@@ -17,7 +17,8 @@ BENCHES = [survival.BENCH]
 WORLD_SETTINGS = {"EnableResearch": "false"}
 SECTOR_OBJECTS = toolcore.tool_grid()
 MODS = toolcore.MODS
-SERVER_PLUGINS = [toolcore.PROBE]
+SERVER_PLUGINS = [toolcore.PROBE, toolcore.LOCAL_MODS]
+CLIENT_PLUGINS = [toolcore.LOCAL_MODS]
 
 
 @pytest.fixture(scope="module")

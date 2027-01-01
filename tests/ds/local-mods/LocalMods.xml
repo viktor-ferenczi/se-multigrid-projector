@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<PluginData
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:type="GitHubPlugin"
+>
+  <Id>local-mods</Id>
+  <RepoId>viktor-ferenczi/se-multigrid-projector</RepoId>
+  <FriendlyName>Local Mods</FriendlyName>
+  <Author>Viktor</Author>
+  <Tooltip>Test only: loads the world mods from the Mods folder instead of Steam</Tooltip>
+  <Commit>TODO</Commit>
+</PluginData>

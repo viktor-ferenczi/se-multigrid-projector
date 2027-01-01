@@ -23,7 +23,7 @@ namespace PreviewProbe
                 return;
 
             foreach (var grid in MyEntities.GetEntities().OfType<MyCubeGrid>().ToList())
-            foreach (var projector in grid.GetFatBlocks<MySpaceProjector>())
+            foreach (var projector in grid.GetFatBlocks().OfType<MyProjectorBase>())
                 Report(projector);
         }
 

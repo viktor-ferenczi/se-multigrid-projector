@@ -31,6 +31,12 @@ PROBE = (
     Path(__file__).parent / "preview-probe",
     "PreviewProbe.xml",
 )
+LOCAL_MODS = (
+    "local-mods",
+    "local-mods",
+    Path(__file__).parent / "local-mods",
+    "LocalMods.xml",
+)
 TOOL_GRID = survival.STATION + 1000
 # 20 m in front of the bench's floor strip, in its plane
 TOOL_CELL = (6, 1, -8)

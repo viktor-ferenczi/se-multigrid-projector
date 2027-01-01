@@ -171,7 +171,7 @@ def register_source(sources: Path, name: str, folder: Path, file: str) -> None:
 
 def link_mods(folder: Path, mods) -> None:
     """The Workshop copies of these mods, and no others, in a Mods folder. The
-    game takes them from there when it can't download them from Steam."""
+    ds/local-mods plugin makes the game take them from there."""
     shutil.rmtree(folder, ignore_errors=True)
     folder.mkdir(parents=True)
     for mod in mods:
