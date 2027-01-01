@@ -37,6 +37,12 @@ REMOTE_REPO = Path(os.environ.get("MGP_REMOTE_REPO", REPO.parent / "remote"))
 DIRECT_TRANSPORT_REPO = Path(
     os.environ.get("MGP_DIRECT_TRANSPORT_REPO", WORKSPACE / "se1" / "direct-transport")
 )
+# Workshop items of the game, for the tests that load mods
+WORKSHOP = Path(
+    os.environ.get(
+        "MGP_WORKSHOP", HOME / ".steam/steam/steamapps/workshop/content/244850"
+    )
+)
 PULSAR_TEMPLATE = Path(os.environ.get("MGP_PULSAR_TEMPLATE", HOME / ".config/Pulsar"))
 
 sys.path.insert(0, str(REMOTE_REPO / "skills" / "se-remote"))
@@ -161,6 +167,15 @@ def register_source(sources: Path, name: str, folder: Path, file: str) -> None:
     ):
         ET.SubElement(plugin, tag).text = value
     tree.write(sources, encoding="utf-8", xml_declaration=True)
+
+
+def link_mods(folder: Path, mods) -> None:
+    """The Workshop copies of these mods, and no others, in a Mods folder. The
+    game takes them from there when it can't download them from Steam."""
+    shutil.rmtree(folder, ignore_errors=True)
+    folder.mkdir(parents=True)
+    for mod in mods:
+        (folder / f"{mod}.sbm").symlink_to(WORKSHOP / str(mod))
 
 
 def ensure_pulsar(client: Client) -> None:

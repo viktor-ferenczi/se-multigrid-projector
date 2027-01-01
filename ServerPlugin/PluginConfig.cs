@@ -9,12 +9,11 @@ namespace ServerPlugin;
 public class PluginConfig : PluginSdk.Config.PluginConfig, IPluginConfig
 {
     [BoolOption(
-        "Let the plugin manage how the not-yet-built (preview) blocks of a multigrid projection look: " +
-        "buildable blocks are shown as semi-transparent ghosts, blocks that cannot be built yet as holograms " +
-        "(or hidden when the projector's \"Show only buildable\" option is on), already-built blocks are hidden, " +
-        "and the projector's working sound and emissive (lit) state are driven accordingly. " +
-        "Enabled by default. Turn it OFF only for compatibility with mods that set projector / preview-block " +
-        "transparency themselves: when off, the plugin leaves all preview block visuals untouched.")]
+        "Let the plugin update the projector's working sound and emissive (lit) state on the server as the " +
+        "projection changes. Enabled by default. The server marks every not-yet-built (preview) block as " +
+        "buildable, not buildable or hidden through its Dithering value whether this is on or off, because mods " +
+        "read it: ToolCore's welders build only the blocks marked as buildable. How the projection looks is up to " +
+        "each player's client and doesn't depend on this option.")]
     public bool PreviewBlockVisuals { get; set => SetField(ref field, value); } = true;
 
     [IntOption(0, 100000,

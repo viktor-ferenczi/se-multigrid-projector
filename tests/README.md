@@ -77,6 +77,15 @@ dialog has been shown. With Bugfixes there is neither a warning nor a dialog. Wi
 check the warning about a Bugfixes without the fix. `MGP_RENDER=1` saves the
 dialog to `tests/artifacts/bugfixes-dialog.png`.
 
+`ds/test_toolcore_ds.py` has a ToolCore welder, the Omni Arc Beam Welder, build
+the survival bench's projection on the server, and
+`ds/test_toolcore_visuals_off_ds.py` does the same with the server's
+`PreviewBlockVisuals` option off (GitHub issue #184). ToolCore builds only the
+preview blocks whose `Dithering` is about -0.25. The `ds/preview-probe` server
+plugin logs the `Dithering` of the preview blocks and whether their detector
+physics is off. The tests need the Workshop copies of ToolCore (3040438530) and
+Omni Arc (3412657089) and skip without them. `ds/toolcore.py` has the welder.
+
 The client/server compatibility tests (SE-1273) are in `ds/` too, with their
 helpers in `ds/compat.py`. The server sends its presence packet 1 s after a
 player joins in every server test, and these set the repeat to 3 s:
@@ -236,6 +245,9 @@ dotnet test tests/unit
 | `MGP_WINDOWED=1` | a real window instead of headless |
 | `MGP_EXTRA_ARGS` | more launcher options, like `-bin64 <game Bin64>` when Pulsar can't find the game |
 | `MGP_ANTI_CHEAT_REPO` | the Anti-Cheat working copy of the compatibility tests |
+| `MGP_SERVER_OPTIONS` | more options of the MGP server plugin for every `ds/` test, like `PreviewBlockVisuals=false` |
+| `MGP_DS_CONFIG` | the `SpaceEngineers-Dedicated.cfg` the test server's config is made from, default the user's own |
+| `MGP_WORKSHOP` | the folder with the Workshop copies of the mods, default the Steam client's `workshop/content/244850` |
 | `MGP_RENDER=1` | headless clients draw frames, for a test that saves a screenshot |
 | `MGP_BUGFIXES_REPO` | the Bugfixes working copy of `ds/test_havok_leak_ds.py` and of the Bugfixes warning tests, which default to `../bugfixes` |
 | `MGP_OLD_BUGFIXES_REPO` | a Bugfixes working copy before 1.19.0, for the Bugfixes warning tests |

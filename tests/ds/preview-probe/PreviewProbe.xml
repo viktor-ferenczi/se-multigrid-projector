@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<PluginData
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:type="GitHubPlugin"
+>
+  <Id>preview-probe</Id>
+  <RepoId>viktor-ferenczi/se-multigrid-projector</RepoId>
+  <FriendlyName>Preview Probe</FriendlyName>
+  <Author>Viktor</Author>
+  <Tooltip>Test only: logs the Dithering and the detector physics of the preview blocks on the server</Tooltip>
+  <Commit>TODO</Commit>
+</PluginData>

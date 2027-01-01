@@ -17,7 +17,7 @@ _15 files, 4748 lines._
 | [Shared/Logic/BuildRequests.cs](../Shared/Logic/BuildRequests.cs) | csharp | 144 |
 | [Shared/Logic/Connection.cs](../Shared/Logic/Connection.cs) | csharp | 59 |
 | [Shared/Logic/FastBlockLocation.cs](../Shared/Logic/FastBlockLocation.cs) | csharp | 53 |
-| [Shared/Logic/MultigridProjection.cs](../Shared/Logic/MultigridProjection.cs) | csharp | 2432 |
+| [Shared/Logic/MultigridProjection.cs](../Shared/Logic/MultigridProjection.cs) | csharp | 2426 |
 | [Shared/Logic/MultigridProjectorApiProvider.cs](../Shared/Logic/MultigridProjectorApiProvider.cs) | csharp | 228 |
 | [Shared/Logic/MultigridProjectorSession.cs](../Shared/Logic/MultigridProjectorSession.cs) | csharp | 74 |
 | [Shared/Logic/MultigridUpdateWork.cs](../Shared/Logic/MultigridUpdateWork.cs) | csharp | 134 |
@@ -74,7 +74,7 @@ _9 files, 799 lines._
 | [Shared/Extensions/MyCubeGridExtensions.cs](../Shared/Extensions/MyCubeGridExtensions.cs) | csharp | 39 |
 | [Shared/Extensions/MyMechanicalConnectionBlockBaseExtensions.cs](../Shared/Extensions/MyMechanicalConnectionBlockBaseExtensions.cs) | csharp | 32 |
 | [Shared/Extensions/MyObjectBuilderExtensions.cs](../Shared/Extensions/MyObjectBuilderExtensions.cs) | csharp | 218 |
-| [Shared/Extensions/MyProjectorBaseExtensions.cs](../Shared/Extensions/MyProjectorBaseExtensions.cs) | csharp | 211 |
+| [Shared/Extensions/MyProjectorBaseExtensions.cs](../Shared/Extensions/MyProjectorBaseExtensions.cs) | csharp | 232 |
 
 ## [Shared Utilities & Infrastructure](Reference/Shared-Utilities.md)
 
@@ -221,7 +221,7 @@ _7 files, 936 lines._
 | File | Type | Lines |
 | ---- | ---- | ----: |
 | [ServerPlugin/Plugin.cs](../ServerPlugin/Plugin.cs) | csharp | 254 |
-| [ServerPlugin/PluginConfig.cs](../ServerPlugin/PluginConfig.cs) | csharp | 39 |
+| [ServerPlugin/PluginConfig.cs](../ServerPlugin/PluginConfig.cs) | csharp | 44 |
 | [ServerPlugin/PluginLogger.cs](../ServerPlugin/PluginLogger.cs) | csharp | 33 |
 | [ServerPlugin/PluginSession.cs](../ServerPlugin/PluginSession.cs) | csharp | 32 |
 | [ServerPlugin/Preloader.cs](../ServerPlugin/Preloader.cs) | csharp | 26 |

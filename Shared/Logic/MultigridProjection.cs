@@ -531,9 +531,6 @@ namespace MultigridProjector.Logic
 
         private void HidePreviewGrids()
         {
-            if (!SetPreviewBlockVisuals)
-                return;
-
             foreach (var subgrid in subgrids)
                 subgrid.HidePreviewGrid(Projector);
         }
@@ -808,9 +805,6 @@ namespace MultigridProjector.Logic
 
         private void UpdatePreviewBlockVisuals(bool force = false)
         {
-            if (!SetPreviewBlockVisuals)
-                return;
-
             foreach (var subgrid in SupportedSubgrids)
                 subgrid.UpdatePreviewBlockVisuals(Projector, latestShowOnlyBuildable, force);
         }
