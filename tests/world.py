@@ -224,6 +224,26 @@ def prepare_world(
     return world
 
 
+def add_mods(world: Path, mods: dict[int, str]) -> None:
+    """Workshop mods by id and name, for the world's mod list"""
+    items = "".join(
+        f'<ModItem FriendlyName="{name}"><Name>{mod}.sbm</Name>'
+        f"<PublishedFileId>{mod}</PublishedFileId>"
+        "<PublishedServiceName>Steam</PublishedServiceName></ModItem>"
+        for mod, name in mods.items()
+    )
+    for file in ("Sandbox.sbc", "Sandbox_config.sbc"):
+        path = world / file
+        text, count = re.subn(
+            r"<Mods\s*/>|<Mods>.*?</Mods>",
+            f"<Mods>{items}</Mods>",
+            path.read_text(encoding="utf-8"),
+            flags=re.S,
+        )
+        assert count == 1, path
+        path.write_text(text, encoding="utf-8")
+
+
 def blueprint_xml(name: str, grids_xml: str) -> str:
     """A bp.sbc document of CubeGrid elements"""
     return (

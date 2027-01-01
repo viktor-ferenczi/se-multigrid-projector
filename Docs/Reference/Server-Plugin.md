@@ -18,7 +18,7 @@ Key differences from the client plugin:
 |---|---|---|
 | [Plugin.cs](../../ServerPlugin/Plugin.cs) | 253 | `IPlugin` entry point: early-bootstrap install, two-phase patching, config load/save, IL verify |
 | [Preloader.cs](../../ServerPlugin/Preloader.cs) | 25 | Namespace-less bootstrap class located via `assembly.GetType("Preloader")`; its `Finish()` hook calls `Plugin.InstallEarlyBootstrap()` before the game starts |
-| [PluginConfig.cs](../../ServerPlugin/PluginConfig.cs) | 20 | PluginSdk-declared configuration; exposes options to shared code via `IPluginConfig` |
+| [PluginConfig.cs](../../ServerPlugin/PluginConfig.cs) | 44 | PluginSdk-declared configuration; exposes options to shared code via `IPluginConfig` |
 | [PluginSession.cs](../../ServerPlugin/PluginSession.cs) | 32 | `MySessionComponentBase` that owns and drives `MultigridProjectorSession` |
 | [PluginLogger.cs](../../ServerPlugin/PluginLogger.cs) | 33 | `IPluginLogger` implementation backed by `MyLog.Default` (the dedicated server log) |
 
@@ -131,7 +131,7 @@ Options are annotated with PluginSdk attributes that Quasar uses to build the se
 
 | Member | Kind | Description |
 |---|---|---|
-| `PreviewBlockVisuals` | `bool` property, default `true` | **[BoolOption]** Controls whether the plugin manages the visual appearance of not-yet-built (preview) blocks. When enabled: buildable blocks appear as semi-transparent ghosts; blocks that cannot be built yet appear as holograms (or are hidden when "Show only buildable" is on); already-built blocks are hidden; and the projector's working sound and emissive state are driven accordingly. Disable only for compatibility with mods that manage preview-block transparency themselves. |
+| `PreviewBlockVisuals` | `bool` property, default `true` | **[BoolOption]** Controls whether the plugin updates the projector's working sound and emissive state on the server as the projection changes. The server sets the `Dithering` of every preview block (-0.25 buildable, -0.5 not buildable, -1 hidden or built) whether the option is on or off: mods read it, and ToolCore's welders build only the blocks at about -0.25. It does no other rendering work, see [`SetPreviewTransparency`](./Shared-Extensions.md#myprojectorbaseextensions). How a projection looks is decided by each player's client. |
 
 > **PluginSdk declaration note:** The `[BoolOption(...)]` attribute on `PreviewBlockVisuals` carries the full human-readable description shown in Quasar's UI. Magnetar reads this attribute at runtime to build the settings panel without any additional UI code in the plugin.
 

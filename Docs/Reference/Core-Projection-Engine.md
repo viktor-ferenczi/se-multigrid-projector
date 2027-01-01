@@ -15,7 +15,7 @@ parent [../Architecture.md](../Architecture.md) and [../API.md](../API.md).
 
 | File | Lines | Purpose |
 |------|------:|---------|
-| [MultigridProjection.cs](../../Shared/Logic/MultigridProjection.cs) | 2432 | Central per-projector class: lifecycle, subgrid/connection bookkeeping, build & placement checks, the update loop, and all Harmony entry points. |
+| [MultigridProjection.cs](../../Shared/Logic/MultigridProjection.cs) | 2426 | Central per-projector class: lifecycle, subgrid/connection bookkeeping, build & placement checks, the update loop, and all Harmony entry points. |
 | [Subgrid.cs](../../Shared/Logic/Subgrid.cs) | 818 | One blueprint subgrid: preview grid, optional built grid, block models, connections, grid-event handling, and background block-state scanning. |
 | [ReferenceFixer.cs](../../Shared/Logic/ReferenceFixer.cs) | 699 | Restores inter-block references (toolbars, toolbar group items, controllers, weapon/tool selections, AI waypoints) on freshly built blocks by mapping blueprint IDs to built EntityIds. |
 | [MultigridProjectorApiProvider.cs](../../Shared/Logic/MultigridProjectorApiProvider.cs) | 228 | Implements `IMultigridProjectorApi` and publishes the Mod API (mod message) and Programmable Block API (terminal property). |
@@ -127,7 +127,7 @@ projector's `EntityId`; lookups are the primary way patches reach the engine.
 | `Projector` | field | The `MyProjectorBase` this projection drives. |
 | `GridBuilders` | field | Blueprint grid builders (locked while remapping or reading consistency). |
 | `subgrids` / `subgridsLock` | field | Ordered subgrid list (index 0 = projector grid) and its `RwLock`. |
-| `SetPreviewBlockVisuals` | property (static) | Whether audio/visual updates run; from `PluginConfig` (true on client, server-configured). |
+| `SetPreviewBlockVisuals` | property (static) | Whether the projector's sound and emissive state are updated; from `PluginConfig` (true on client, server-configured). Preview block transparency doesn't depend on it. |
 | `CheckHavokIntersections` | field | Enables Havok-based detection (client highlighting); shortens the scan cooldown. |
 | `BlueprintConnections` | field | Bidirectional base↔top map by `BlockMinLocation`, built from the blueprint. |
 | `PreviewBaseBlocks` / `PreviewTopBlocks` | field | Preview mechanical base/top blocks by `BlockMinLocation`. |

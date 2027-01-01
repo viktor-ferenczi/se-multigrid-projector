@@ -148,19 +148,19 @@ namespace MultigridProjector.Logic
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void Hide(MyProjectorBase projector)
         {
-            projector.SetTransparency(Preview, 1f);
+            projector.SetPreviewTransparency(Preview, 1f);
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void ShowHologram(MyProjectorBase projector)
         {
-            projector.SetTransparency(Preview, 0.5f);
+            projector.SetPreviewTransparency(Preview, 0.5f);
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void ShowTransparent(MyProjectorBase projector)
         {
-            projector.SetTransparency(Preview, 0.25f);
+            projector.SetPreviewTransparency(Preview, 0.25f);
         }
     }
 }

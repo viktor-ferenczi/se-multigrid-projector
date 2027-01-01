@@ -58,7 +58,7 @@ namespace MultigridProjector.Logic
         // Marks the first update of preview block visuals
         private bool unsupportedGridsHidden;
 
-        // Enables updating audio and visuals
+        // Enables updating the sound and the emissive state of the projector
         // Defaults to true on the client, configured by the server plugin via PluginSdk.
         // Read through the shared configuration interface (see MultigridProjector.Config).
         public static bool SetPreviewBlockVisuals => PluginConfig.Current.PreviewBlockVisuals;
@@ -531,9 +531,6 @@ namespace MultigridProjector.Logic
 
         private void HidePreviewGrids()
         {
-            if (!SetPreviewBlockVisuals)
-                return;
-
             foreach (var subgrid in subgrids)
                 subgrid.HidePreviewGrid(Projector);
         }
@@ -808,9 +805,6 @@ namespace MultigridProjector.Logic
 
         private void UpdatePreviewBlockVisuals(bool force = false)
         {
-            if (!SetPreviewBlockVisuals)
-                return;
-
             foreach (var subgrid in SupportedSubgrids)
                 subgrid.UpdatePreviewBlockVisuals(Projector, latestShowOnlyBuildable, force);
         }

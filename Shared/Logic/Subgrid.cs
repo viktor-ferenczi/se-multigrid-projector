@@ -662,7 +662,7 @@ namespace MultigridProjector.Logic
         public void HidePreviewGrid(MyProjectorBase projector)
         {
             foreach (var slimBlock in PreviewGrid.CubeBlocks)
-                projector.HideCube(slimBlock);
+                projector.SetPreviewTransparency(slimBlock, 1f);
         }
 
         #endregion

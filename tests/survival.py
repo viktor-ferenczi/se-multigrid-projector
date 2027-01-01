@@ -97,7 +97,7 @@ OWNED = (
 )
 
 
-def _inventory(items: dict[str, int]) -> str:
+def inventory(items: dict[str, int]) -> str:
     entries = "".join(
         "<MyObjectBuilder_InventoryItem>"
         f"<Amount>{amount}</Amount>"
@@ -121,7 +121,7 @@ def cargo(pos, entity_id: int) -> str:
         "LargeBlockSmallContainer",
         pos,
         entity_id,
-        OWNED + _inventory(STOCK),
+        OWNED + inventory(STOCK),
     )
 
 
@@ -163,7 +163,7 @@ PISTON_WELDER_REF = {"id": PISTON_WELDER_ID, "grid": TOP_GRID_ID, "min": PISTON_
 PISTON_CARGO_REF = {"grid": STATION, "min": PISTON_CARGO}
 
 
-def _station_frame():
+def station_frame():
     """Position, forward and up of the station, as the fixture has it"""
     po = blueprint_grids(BENCH)[0].find("PositionAndOrientation")
 
@@ -173,8 +173,8 @@ def _station_frame():
     return vector("Position"), vector("Forward"), vector("Up")
 
 
-def _cell_to_world(cell) -> list[float]:
-    position, forward, up = _station_frame()
+def cell_to_world(cell) -> list[float]:
+    position, forward, up = station_frame()
     right = [
         forward[1] * up[2] - forward[2] * up[1],
         forward[2] * up[0] - forward[0] * up[2],
@@ -204,11 +204,11 @@ def piston_rig() -> tuple[str, str]:
     )
     station += cargo(PISTON_CARGO, STATION + 530)
 
-    _, forward, _ = _station_frame()
-    origin = _cell_to_world((0, 0, 0))
-    unit_x = [a - b for a, b in zip(_cell_to_world((1, 0, 0)), origin)]
+    _, forward, _ = station_frame()
+    origin = cell_to_world((0, 0, 0))
+    unit_x = [a - b for a, b in zip(cell_to_world((1, 0, 0)), origin)]
     left = [-c / world.LARGE_M for c in unit_x]
-    head = _cell_to_world((PISTON_BOTTOM_X - PISTON_HEAD_OFFSET, PISTON[1], PISTON[2]))
+    head = cell_to_world((PISTON_BOTTOM_X - PISTON_HEAD_OFFSET, PISTON[1], PISTON[2]))
     blocks = world.block(
         "PistonTop",
         "LargePistonTop",

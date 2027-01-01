@@ -9,7 +9,7 @@ This module collects static extension-method classes that enrich game types (`My
 | File | Lines | Purpose |
 |---|---|---|
 | [MyObjectBuilderExtensions.cs](../../Shared/Extensions/MyObjectBuilderExtensions.cs) | 218 | Blueprint / object-builder preparation, world-position censoring, toolbar retrieval, repair-projector alignment |
-| [MyProjectorBaseExtensions.cs](../../Shared/Extensions/MyProjectorBaseExtensions.cs) | 185 | Typed get/set wrappers for private `MyProjectorBase` fields exposed by the publicizer; clipboard access; entity-ID remapping |
+| [MyProjectorBaseExtensions.cs](../../Shared/Extensions/MyProjectorBaseExtensions.cs) | 232 | Typed get/set wrappers for private `MyProjectorBase` fields exposed by the publicizer; clipboard access; entity-ID remapping |
 | [MyCubeBlockExtensions.cs](../../Shared/Extensions/MyCubeBlockExtensions.cs) | 135 | Name helpers, definition matching, grid alignment, toolbar retrieval, event-controller selected-block access |
 | [EnumerableExtensions.cs](../../Shared/Extensions/EnumerableExtensions.cs) | 94 | Blueprint collection helpers: clone, index enumeration, position normalization, PCU calculation, projection preparation |
 | [MyCubeGridExtensions.cs](../../Shared/Extensions/MyCubeGridExtensions.cs) | 39 | Safe name helpers, block-group list access, overlapping-block lookup |
@@ -50,6 +50,7 @@ This module collects static extension-method classes that enrich game types (`My
 
 | Method | Extends | Description |
 |---|---|---|
+| `SetPreviewTransparency(this MyProjectorBase projector, MySlimBlock cubeBlock, float transparency)` | `MyProjectorBase` | Calls the game's `SetTransparency` by reflection. On a dedicated server it only sets the block's `Dithering` to `-transparency`, which mods such as ToolCore read; the render object, subpart and shadow updates of the game method serve no purpose there (GitHub issue #184). |
 | `GetClipboard(this MyProjectorBase projector)` | `MyProjectorBase` | Returns the projector's `MyProjectorClipboard` instance. |
 | `SetBuildableBlocksCount(this MyProjectorBase projector, int value)` | `MyProjectorBase` | Writes `m_buildableBlocksCount`. |
 | `GetShowOnlyBuildable(this MyProjectorBase projector)` | `MyProjectorBase` | Reads `m_showOnlyBuildable`. |

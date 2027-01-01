@@ -96,19 +96,15 @@ directory.
 
 #### Preview block visuals
 
-Controls whether the plugin manages how the **not-yet-built (preview) blocks** of a multigrid
-projection look. When enabled (the default), the plugin keeps each projected block's appearance in
-sync with its build state:
+Controls whether the plugin updates the projector's working **sound** and **emissive (lit) state** on
+the server as the projection changes.
 
-- **Buildable** blocks are shown as semi-transparent "ghost" blocks.
-- Blocks that **cannot be built yet** (missing the block they attach to, or mismatched) are shown as
-  holograms — or hidden entirely when the projector's *Show only buildable* option is on.
-- Blocks that are **already built** are hidden, so the real block shows through.
-- The projector's working **sound** and **emissive (lit) state** are updated to match.
-
-Turn it **off** only if you run mods that set projector or preview-block transparency themselves and
-you want the plugin to stay out of their way. When off, the plugin does not touch preview block
-visuals at all. This is a server-side compatibility switch; on the client the visuals are always on.
+The name is older than what the option does today. How a projection looks (buildable blocks as
+semi-transparent ghosts, the rest as holograms or hidden) is up to each player's client and doesn't
+depend on it. The server itself only records the state of each preview block in the block's
+`Dithering` value, with the option on or off: -0.25 for buildable, -0.5 for not buildable, -1 for
+hidden or already built. Mods read that value. ToolCore's welders, for example, build only the blocks
+at about -0.25.
 
 #### Projection PCU limit percent
 

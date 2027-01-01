@@ -26,6 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import rig  # noqa: E402
 import stations  # noqa: E402
+import world  # noqa: E402
 
 HOME = Path.home()
 ROOT = rig.TEST_ROOT / f"{rig.TASK}-ds0"
@@ -39,8 +40,11 @@ DS64 = Path(
         / "SpaceEngineersDedicatedServer/DedicatedServer64",
     )
 )
-DS_CONFIG_TEMPLATE = (
-    HOME / ".config/SpaceEngineersDedicated/SpaceEngineers-Dedicated.cfg"
+DS_CONFIG_TEMPLATE = Path(
+    os.environ.get(
+        "MGP_DS_CONFIG",
+        HOME / ".config/SpaceEngineersDedicated/SpaceEngineers-Dedicated.cfg",
+    )
 )
 SERVER_PORT = rig.SLOT["DS_SERVER_PORT_BASE"]
 STEAM_PORT = rig.SLOT["DS_STEAM_PORT_BASE"]
@@ -68,13 +72,15 @@ def prepare_server(
     others: str = "",
     plugins=(),
     admins: bool = True,
+    mods: dict[int, str] | None = None,
 ) -> None:
     """A fresh copy of the test world and the server's configs. Without mgp the
     server runs DirectTransport only, as a vanilla server would. plugin_config
     sets options of the MGP server plugin by name, the rest keep their
     defaults. plugins
     are more server plugins as (id, source name, folder, xml file) tuples.
-    Without admins the clients join as plain players."""
+    Without admins the clients join as plain players. mods are Workshop mods
+    of the world, by id and name."""
     stations.prepare(
         WORLD,
         benches,
@@ -85,6 +91,10 @@ def prepare_server(
         others=others,
     )
     write_plugin_config(plugin_config)
+    for folder in (SERVER_DATA, CLIENT.appdata, CLIENT2.appdata):
+        rig.link_mods(folder / "Mods", mods or {})
+    if mods:
+        world.add_mods(WORLD, mods)
 
     if not (SERVER_CONFIG / "Sources").exists():
         SERVER_CONFIG.mkdir(parents=True, exist_ok=True)

@@ -7,6 +7,7 @@ using Sandbox.Engine.Multiplayer;
 using Sandbox.Game.Entities;
 using Sandbox.Game.Entities.Blocks;
 using Sandbox.Game.Entities.Cube;
+using Sandbox.Game.Multiplayer;
 using VRage.Game;
 using VRageMath;
 
@@ -21,14 +22,23 @@ namespace MultigridProjector.Extensions
     // SetTransparency is the exception: it is protected *virtual*, which the Pulsar/Magnetar
     // source-compile publicizer leaves protected (publicizing a virtual member would break
     // override chains, since an override cannot change accessibility). It must therefore still
-    // be reached by reflection. In the local Krafs build the public instance method wins over
-    // this extension, so the wrapper is harmless there.
+    // be reached by reflection. The wrapper has a name of its own, because in the local Krafs
+    // build the public instance method would win over an extension called SetTransparency.
     public static class MyProjectorBaseExtensions
     {
         private static readonly MethodInfo SetTransparencyMethodInfo = Validation.EnsureInfo(AccessTools.DeclaredMethod(typeof(MyProjectorBase), "SetTransparency"));
 
-        public static void SetTransparency(this MyProjectorBase projector, MySlimBlock cubeBlock, float transparency)
+        // Dedicated servers draw nothing, so there only Dithering is set. Mods read it to tell the
+        // state of a preview block: ToolCore's welders build only those at about -0.25. The detector
+        // physics SetTransparency turns off is off already since the clipboard was activated.
+        public static void SetPreviewTransparency(this MyProjectorBase projector, MySlimBlock cubeBlock, float transparency)
         {
+            if (Sync.IsDedicated)
+            {
+                cubeBlock.Dithering = -transparency;
+                return;
+            }
+
             SetTransparencyMethodInfo.Invoke(projector, new object[] {cubeBlock, transparency});
         }
 
