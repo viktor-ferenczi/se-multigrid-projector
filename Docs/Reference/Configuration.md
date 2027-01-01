@@ -75,7 +75,7 @@ All toggles default to **on**; `BomFormat` is a dropdown. They are grouped under
 | Extra Features | `BomFormat` | BoM Format | Dropdown, not a toggle, default `Isy`: the inventory manager script the Copy BoM button formats for, Isy's Inventory Manager or GOAT Sorter ([BillOfMaterials](./Client-Features.md#billofmaterials)). |
 
 `PreviewBlockVisuals` is hard-coded to `true` on the client and is **not** exposed in the dialog —
-only the server may disable it for mod compatibility. The class also carries the standard
+only a server can turn it off. The class also carries the standard
 `INotifyPropertyChanged` boilerplate (`SetField`, `OnPropertyChanged`) so control changes persist
 immediately, plus the static `Default` and `Current` instances.
 

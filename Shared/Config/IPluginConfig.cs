@@ -13,9 +13,9 @@ namespace MultigridProjector.Config
         //     projector's "show only buildable" option is set),
         //   - blocks that are already built are hidden (the real block is shown instead),
         //   - the projector's working sound and emissive (lit) state are updated accordingly.
-        // When false the plugin does not touch preview block visuals at all, leaving whatever the
-        // game / other mods set (used for mod compatibility on the server).
-        // Always true on the client; server-configurable via PluginSdk.
+        // Always true on the client; server-configurable via PluginSdk. A dedicated server renders
+        // nothing: there it covers only the sound and emissive state, and the Dithering of the preview
+        // blocks is set in any case, because mods read it (see SetPreviewTransparency).
         bool PreviewBlockVisuals { get; }
 
         // Limit on the PCU of the projections each player may load, in percent of the player's PCU
